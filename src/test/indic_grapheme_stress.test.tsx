@@ -403,6 +403,9 @@ describe("Adversarial Stress Test: Indic Grapheme Cluster Segmentation & Animati
       const photoGalleryPath = path.join(srcDir, "components/birthday/PhotoGallery.tsx");
       const photoGallery = fs.readFileSync(photoGalleryPath, "utf-8");
       expect(photoGallery).toContain("top-4 right-4 md:-top-12 md:-right-12");
+      expect(photoGallery).toContain("overflow-x-auto");
+      expect(photoGallery).toContain("shrink-0 snap-center");
+      expect(photoGallery).toContain("mt-4 sm:mt-20");
     });
 
     it("verifies dynamic theme font fallbacks include Bengali and Devanagari fonts", () => {
