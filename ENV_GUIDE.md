@@ -51,7 +51,8 @@ npm.cmd run dev  # PowerShell
 | **Media** | `VITE_PHOTO_CAPTIONS` | — | CSV / pipe / JSON array | `""` | Captions mapped to gallery photos. |
 | **Media** | `VITE_VIDEO_1`..`VITE_VIDEO_3` | — | URL strings (YouTube, Vimeo, MP4) | `""` | Video memories for video carousel. |
 | **Media** | `VITE_FINAL_VIDEO_URL` | — | URL string | `""` | Grand finale closing video embed. |
-| **Audio** | `VITE_BGM_URL` | `VITE_SOUND_URL` | URL string (MP3, OGG, AAC) | Built-in ambient track | Background music soundtrack. Handled by `SoundManager.tsx`. |
+| **Audio** | `VITE_BGM_URL` | `VITE_SOUND_URL` | URL string (MP3, OGG, AAC) | Built-in ambient track | Background music soundtrack. Starts after the splash-screen tap and is handled by `SoundManager.tsx`. |
+| **Audio** | `VITE_BGM_START_AT` | — | number of seconds | `0` | Optional playback start offset for background music; e.g. `20` starts at 0:20. |
 | **Audio** | `VITE_SOUND_EFFECTS` | — | boolean (`true` \| `false`) | `true` | Enables or disables interactive UI sound effects (pops, chimes, typewriter, fireworks). |
 | **Sections** | `VITE_SHOW_CAKE_SECTION` | — | boolean (`true` \| `false`) | `true` | Toggle 3D WebGL cake cutting and candle blowout scene. |
 | **Sections** | `VITE_SHOW_PHOTO_SECTION` | `VITE_SHOW_PHOTOS_SECTION` | boolean (`true` \| `false`) | `true` | Toggle Polaroid-style memory gallery section. |

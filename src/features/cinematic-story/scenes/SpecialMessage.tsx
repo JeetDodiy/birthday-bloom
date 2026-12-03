@@ -24,21 +24,21 @@ export const SpecialMessage = () => {
         ? (relationship === 'partner'
             ? (isMale ? 'Pour mon tendre prince,' : isFemale ? 'Pour ma tendre reine,' : 'Pour tout mon univers,')
             : relationship === 'friend'
-                ? (isMale ? 'Pour mon frère de légende,' : isFemale ? 'Pour ma meilleure amie adorée,' : 'Pour mon/ma meilleur(e) ami(e),')
+                ? (isMale ? 'Pour mon meilleur ami,' : isFemale ? 'Pour ma meilleure amie,' : 'Pour mon/ma meilleur(e) ami(e),')
                 : `Pour ${name || 'vous'},`)
         : isBengali
             ? (relationship === 'partner'
                 ? (isMale ? 'আমার প্রিয় রাজপুত্রের জন্য,' : isFemale ? 'আমার প্রিয় রাজকন্যার জন্য,' : 'আমার সব কিছুর জন্য,')
                 : relationship === 'friend'
-                    ? (isMale ? 'আমার লেজেন্ড ভাইয়ের জন্য,' : isFemale ? 'আমার প্রিয় বোনের জন্য,' : 'আমার সেরা বন্ধুর জন্য,')
+                    ? 'আমার সেরা বন্ধুর জন্য,'
                     : `প্রিয় ${name || 'আপনি'},`)
             : isHindi
                 ? (relationship === 'partner'
                     ? (isMale ? 'मेरे प्यारे राजा के लिए,' : isFemale ? 'मेरी प्यारी रानी के लिए,' : 'मेरे सब कुछ के लिए,')
                     : relationship === 'friend'
-                        ? (isMale ? 'मेरे लीजेंड भाई के लिए,' : isFemale ? 'मेरी प्यारी बहना के लिए,' : 'मेरी बेस्टी के लिए,')
+                        ? (isMale ? 'मेरे सबसे अच्छे दोस्त के लिए,' : isFemale ? 'मेरी सबसे अच्छी दोस्त के लिए,' : 'मेरे सबसे खास दोस्त के लिए,')
                         : `प्रिय ${name || 'आप'},`)
-                : `For My ${relationship === 'partner' ? (isMale ? 'Handsome King' : isFemale ? 'Beautiful Queen' : 'Everything') : relationship === 'friend' ? (isMale ? 'Legendary Brother' : isFemale ? 'Amazing Sister' : 'Bestie') : (name || 'You')},`;
+                : `For My ${relationship === 'partner' ? (isMale ? 'Handsome King' : isFemale ? 'Beautiful Queen' : 'Everything') : relationship === 'friend' ? 'Best Friend' : (name || 'You')},`;
     return (<motion.div className="flex flex-col items-center justify-center min-h-screen text-center px-6 relative z-10" variants={variants.container} initial="hidden" animate="visible">
       <motion.h2 className={`text-4xl md:text-6xl mb-12 ${typographyClass}`} style={{ textShadow: 'var(--glow-effect)' }} variants={variants.item}>
         {salutation}

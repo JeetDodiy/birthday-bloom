@@ -1,5 +1,7 @@
+import { useRef, type SyntheticEvent } from "react";
 import { motion } from "framer-motion";
 import { useBirthdayStore } from "@/features/core/store/useBirthdayStore";
+import { useSoundManager } from "@/components/birthday/SoundManager";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { getYouTubeEmbedUrl } from "@/lib/utils";
 import { useTranslation } from "@/i18n";
@@ -8,12 +10,23 @@ import { isValidVideoUrl } from "@/utils/mediaUtils";
 
 export const VideoGallery = () => {
     const { config } = useBirthdayStore();
+    const { pauseBgMusic, resumeBgMusic } = useSoundManager();
+    const playingVideos = useRef(new Set<HTMLVideoElement>());
     const { isHindi, isBengali, isFrench } = useTranslation();
     const isMobile = useIsMobile();
     const rawVideos = config.videos || [];
     const validVideos = rawVideos.filter(isValidVideoUrl);
     const relationship = config.relationship || "partner";
     const primaryColor = config.favoriteColor || "#FF2A6D";
+    const handleVideoPlay = (event: SyntheticEvent<HTMLVideoElement>) => {
+        if (playingVideos.current.size === 0)
+            pauseBgMusic();
+        playingVideos.current.add(event.currentTarget);
+    };
+    const handleVideoStop = (event: SyntheticEvent<HTMLVideoElement>) => {
+        if (playingVideos.current.delete(event.currentTarget) && playingVideos.current.size === 0)
+            resumeBgMusic();
+    };
 
     return (
         <section className="relative z-20 px-4 py-24 sm:py-32 max-w-7xl mx-auto overflow-hidden" aria-label="Special Video Memories Gallery">
@@ -107,6 +120,9 @@ export const VideoGallery = () => {
                                         playsInline
                                         className="w-full h-full object-contain"
                                         preload="metadata"
+                                        onPlay={handleVideoPlay}
+                                        onPause={handleVideoStop}
+                                        onEnded={handleVideoStop}
                                     />
                                 ) : (
                                     <iframe

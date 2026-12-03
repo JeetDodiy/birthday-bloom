@@ -18,6 +18,7 @@ class AudioManager {
     private bgMusic: HTMLAudioElement | null = null;
     private started = false;
     private muted = false;
+    private pausedForVideo = false;
     private fadeInterval: ReturnType<typeof setInterval> | null = null;
     private effectPools: Partial<Record<SoundEffectType, HTMLAudioElement[]>> = {};
     private poolCursors: Partial<Record<SoundEffectType, number>> = {};
@@ -32,11 +33,31 @@ class AudioManager {
     private playBgMusic() {
         try {
             this.bgMusic = new Audio(AUDIO_URLS.bgMusic);
-            this.bgMusic.loop = true;
+            const bgMusic = this.bgMusic;
+            const startAt = AUDIO_ASSETS.bgmStartAt;
+            const seekToStart = () => {
+                if (!Number.isFinite(bgMusic.duration))
+                    return;
+                bgMusic.currentTime = startAt < bgMusic.duration ? startAt : 0;
+            };
+            if (startAt > 0) {
+                bgMusic.loop = false;
+                bgMusic.addEventListener("loadedmetadata", seekToStart, { once: true });
+                bgMusic.addEventListener("ended", () => {
+                    seekToStart();
+                    bgMusic.play().catch(() => { });
+                });
+            }
+            else {
+                bgMusic.loop = true;
+            }
             this.bgMusic.volume = this.muted ? 0 : 0.25;
-            this.bgMusic.play().catch(() => {
+            if (startAt > 0 && Number.isFinite(bgMusic.duration))
+                seekToStart();
+            bgMusic.play().catch(() => {
                 const playOnInteraction = () => {
-                    this.bgMusic?.play().catch(() => {});
+                    seekToStart();
+                    bgMusic.play().catch(() => {});
                     ['click', 'touchstart', 'pointerdown'].forEach((evt) => {
                         document.removeEventListener(evt, playOnInteraction);
                     });
@@ -80,6 +101,20 @@ class AudioManager {
         this.muted = isAudioMuted(clamped);
         if (this.bgMusic)
             this.bgMusic.volume = clamped;
+    }
+    pauseBgMusic() {
+        if (!this.bgMusic || this.bgMusic.paused)
+            return;
+        this.pausedForVideo = true;
+        this.bgMusic.pause();
+    }
+    resumeBgMusic() {
+        if (!this.bgMusic || !this.pausedForVideo)
+            return;
+        this.pausedForVideo = false;
+        this.bgMusic.play().catch((error) => {
+            console.debug("Background music resume failed:", error);
+        });
     }
     setMuted(muted: boolean) {
         this.muted = muted;
@@ -133,6 +168,7 @@ class AudioManager {
         this.bgMusic?.pause();
         this.bgMusic = null;
         this.started = false;
+        this.pausedForVideo = false;
     }
 }
 const globalAudioManager = new AudioManager();
@@ -165,8 +201,16 @@ export const useSoundManager = () => {
     const setMuted = useCallback((muted: boolean) => {
         managerRef.current.setMuted(muted);
     }, []);
+    const pauseBgMusic = useCallback(() => {
+        managerRef.current.pauseBgMusic();
+    }, []);
+    const resumeBgMusic = useCallback(() => {
+        managerRef.current.resumeBgMusic();
+    }, []);
     return useMemo(() => ({
         startMusic,
+        pauseBgMusic,
+        resumeBgMusic,
         playType,
         playWhoosh,
         playReveal,
@@ -175,5 +219,5 @@ export const useSoundManager = () => {
         fadeOut,
         setBgVolume,
         setMuted,
-    }), [startMusic, playType, playWhoosh, playReveal, playPop, playBoom, fadeOut, setBgVolume, setMuted]);
+    }), [startMusic, pauseBgMusic, resumeBgMusic, playType, playWhoosh, playReveal, playPop, playBoom, fadeOut, setBgVolume, setMuted]);
 };

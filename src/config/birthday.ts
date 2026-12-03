@@ -35,6 +35,9 @@ const envPhoto1 = rawPhoto1 ? normalizeImageUrl(rawPhoto1) : null;
 const envPhoto2 = rawPhoto2 ? normalizeImageUrl(rawPhoto2) : null;
 const envPhoto3 = rawPhoto3 ? normalizeImageUrl(rawPhoto3) : null;
 const envBgm = parseEnvStr(import.meta.env.VITE_BGM_URL) || parseEnvStr(import.meta.env.VITE_SOUND_URL);
+const rawBgmStartAt = parseEnvStr(import.meta.env.VITE_BGM_START_AT);
+const parsedBgmStartAt = rawBgmStartAt ? Number(rawBgmStartAt) : 0;
+const envBgmStartAt = Number.isFinite(parsedBgmStartAt) ? Math.max(0, parsedBgmStartAt) : 0;
 const envSoundEffectsRaw = parseEnvStr(import.meta.env.VITE_SOUND_EFFECTS);
 const envSoundEffects = envSoundEffectsRaw !== null
     ? !['false', '0', 'no', 'off', 'disabled'].includes(envSoundEffectsRaw.toLowerCase())
@@ -48,5 +51,6 @@ export const PHOTO_ASSETS = {
 
 export const AUDIO_ASSETS = {
     bgmUrl: envBgm,
+    bgmStartAt: envBgmStartAt,
     soundEffectsEnabled: envSoundEffects,
 };
